@@ -1,0 +1,41 @@
+# src/main/resources/application.yml
+server:
+  port: 8080
+
+spring:
+  application:
+    name: soa-soap-auth
+
+  datasource:
+    url: jdbc:h2:mem:authdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # Disable Spring Security's auto-generated login page —
+  # auth is handled entirely by the SOAP endpoint + JWT
+  security:
+    user:
+      name: admin
+      password: admin
+
+ws:
+  servlet:
+    url-mapping: /ws/*
+
+jwt:
+  secret: mysecretkey12345678901234567890ab
+
+services:
+  profile: ${PROFILE_SERVICE_URL:http://localhost:8081}
