@@ -17,6 +17,12 @@ import java.util.List;
 public class SecurityConfig {
 
     @Bean
+    /**
+     * Method for configuring the request path filter for this service
+     * @param http HTTP security object to be configured
+     * @return Configured HTTP security filter chain object
+     * @throws Exception
+     */
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
@@ -42,6 +48,10 @@ public class SecurityConfig {
     }
 
     @Bean
+    /**
+     * Method for configuring CORS
+     * @return Created CORS configuration source object
+     */
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowedOrigins(List.of("http://localhost:8084", "http://localhost:8082"));
